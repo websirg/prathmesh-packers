@@ -1,0 +1,4 @@
+.DS_Store
+Thumbs.db
+api/data/enquiries.jsonl
+api/data/*.log

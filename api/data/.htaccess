@@ -1,0 +1,10 @@
+# Protect stored lead enquiries from direct HTTP access on Apache/Hostinger
+<FilesMatch "\.(jsonl|log|json|php)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
