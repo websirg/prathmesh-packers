@@ -42,8 +42,9 @@
       email: "",
       emailVerified: false,
 
-      whatsappNumber: "",
-      whatsappEnabled: false
+      // Confirmed primary WhatsApp number (+91 9930927832)
+      whatsappNumber: "919930927832",
+      whatsappEnabled: true
     },
 
     features: {
@@ -68,6 +69,7 @@
     // Enquiry lead submission backend endpoint (Hostinger PHP compatible)
     forms: {
       enquiryEndpoint: "api/submit-enquiry.php",
+      whatsappOpenOnSubmit: true,
       minLoadingMs: 350,
       duplicateWindowMs: 15000
     },

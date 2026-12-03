@@ -18,13 +18,7 @@
   }
 
   function normalizeIndianMobile(raw) {
-    var digits = String(raw || "").replace(/\D/g, "");
-    if (digits.length === 12 && digits.indexOf("91") === 0) {
-      digits = digits.slice(2);
-    } else if (digits.length === 11 && digits.indexOf("0") === 0) {
-      digits = digits.slice(1);
-    }
-    return digits;
+    return String(raw || "").replace(/\D/g, "");
   }
 
   function getTodayISO() {
@@ -170,7 +164,7 @@
     checkField("mobile", function (v) {
       var clean = normalizeIndianMobile(v);
       if (!/^[6-9]\d{9}$/.test(clean)) {
-        return "Enter a valid 10-digit Indian mobile number (starting with 6–9).";
+        return "Mobile number must be exactly 10 digits starting with 6, 7, 8, or 9.";
       }
       values.mobile = clean;
       return "";
@@ -232,17 +226,31 @@
     var num = String(CONFIG.contact.whatsappNumber).replace(/\D/g, "");
     var text = [
       "Hello Prathmesh Cargo Packers & Movers,",
-      "Name: " + (values.full_name || ""),
-      "Mobile: +91 " + (values.mobile || ""),
-      values.move_type ? "Service: " + values.move_type : "",
-      values.moving_from ? "From: " + values.moving_from : "",
-      values.moving_to ? "To: " + values.moving_to : "",
-      values.moving_date ? "Preferred Date: " + values.moving_date : "",
-      values.message ? "Message: " + values.message : ""
+      "*New Relocation Enquiry Details:*",
+      "• Full Name: " + (values.full_name || ""),
+      "• Mobile Number: +91 " + (values.mobile || ""),
+      values.email ? "• Email: " + values.email : "",
+      values.move_type ? "• Service / Type of Move: " + values.move_type : "",
+      values.moving_from ? "• Moving From: " + values.moving_from : "",
+      values.moving_to ? "• Moving To: " + values.moving_to : "",
+      values.moving_date ? "• Preferred Moving Date: " + values.moving_date : "",
+      values.message ? "• Message: " + values.message : ""
     ]
       .filter(Boolean)
       .join("\n");
     return "https://wa.me/" + num + "?text=" + encodeURIComponent(text);
+  }
+
+  function openWhatsappWindow(waUrl) {
+    if (!waUrl) return false;
+    try {
+      var popup = window.open(waUrl, "_blank");
+      if (popup) {
+        try { popup.opener = null; } catch (e) {}
+        return true;
+      }
+    } catch (e) {}
+    return false;
   }
 
   function bindEnquiryForms() {
@@ -257,9 +265,20 @@
         form.elements.move_type.value = preselect;
       }
 
-      // Live clear error on edit
+      // Strict live mobile sanitization: digits only, max 10, must start with 6/7/8/9
       form.addEventListener("input", function (e) {
-        var wrap = e.target.closest(".form-field, .form-consent");
+        var target = e.target;
+        var wrap = target.closest(".form-field, .form-consent");
+        if (target && target.name === "mobile") {
+          var digits = String(target.value || "").replace(/\D/g, "").slice(0, 10);
+          if (target.value !== digits) {
+            target.value = digits;
+          }
+          if (digits.length > 0 && !/^[6-9]/.test(digits)) {
+            setFieldError(wrap, "Mobile number must start with 6, 7, 8, or 9.");
+            return;
+          }
+        }
         if (wrap && wrap.classList.contains("has-error")) {
           setFieldError(wrap, "");
         }
@@ -301,6 +320,14 @@
           return;
         }
 
+        var waUrl = buildWhatsappUrl(check.values);
+        var shouldOpenWa = !(CONFIG.forms && CONFIG.forms.whatsappOpenOnSubmit === false);
+        var waOpened = false;
+        if (shouldOpenWa && waUrl) {
+          // Open WhatsApp synchronously within submit user gesture so popup blockers do not block it
+          waOpened = openWhatsappWindow(waUrl);
+        }
+
         var btn = form.querySelector('button[type="submit"]');
         var btnOrigHtml = btn ? btn.innerHTML : "";
         if (btn) {
@@ -332,9 +359,16 @@
             ? endpointRel
             : base.replace(/\/$/, "") + "/" + endpointRel;
 
+        var waBtnHtml = waUrl
+          ? '<div class="status-phone-actions"><a href="' +
+            waUrl +
+            '" target="_blank" rel="noopener noreferrer">Open WhatsApp with Details (+91 9930927832)</a></div>'
+          : "";
+
         try {
           var response = await fetch(endpointUrl, {
             method: "POST",
+            keepalive: true,
             headers: {
               "Content-Type": "application/json",
               Accept: "application/json"
@@ -352,12 +386,6 @@
 
           if (response.ok && data && data.success === true) {
             recentSubmissions.set(sig, Date.now());
-            var waUrl = buildWhatsappUrl(check.values);
-            var waHtml = waUrl
-              ? ' <a class="status-inline-link" href="' +
-                waUrl +
-                '" target="_blank" rel="noopener noreferrer">Also send via WhatsApp</a>'
-              : "";
             showFormStatus(
               form,
               "success",
@@ -365,7 +393,10 @@
                 (data.reference_id || "Confirmed") +
                 "):</strong> " +
                 (data.message || "Our team will reach out shortly.") +
-                waHtml
+                (waOpened
+                  ? " WhatsApp has also been opened with your complete details."
+                  : "") +
+                waBtnHtml
             );
             form.reset();
             populateDateMinimums();
@@ -374,7 +405,6 @@
             (response.status === 404 || response.status === 405 || (response.ok && !data)) &&
             (window.location.hostname.indexOf("netlify") !== -1 || response.headers.get("x-nf-request-id"))
           ) {
-            // Static Netlify deployment fallback: actually transmit via Netlify Forms
             var nfParams = new URLSearchParams();
             nfParams.append("form-name", form.getAttribute("name") || "quote-enquiry");
             Object.keys(payload).forEach(function (k) {
@@ -382,6 +412,7 @@
             });
             var nfRes = await fetch("/", {
               method: "POST",
+              keepalive: true,
               headers: { "Content-Type": "application/x-www-form-urlencoded" },
               body: nfParams.toString()
             });
@@ -390,15 +421,32 @@
               showFormStatus(
                 form,
                 "success",
-                "<strong>Enquiry Received:</strong> Thank you! Your relocation enquiry has been transmitted. Our team will contact you shortly on +91 " +
-                  check.values.mobile +
-                  "."
+                "<strong>Enquiry Received:</strong> Your moving enquiry has been transmitted" +
+                  (waOpened
+                    ? " and WhatsApp has opened with your full details."
+                    : ". Tap below to open WhatsApp with your details:") +
+                  waBtnHtml
               );
               form.reset();
               populateDateMinimums();
             } else {
               throw new Error("Netlify submission failed");
             }
+          } else if (waUrl && (response.status === 404 || response.status === 405 || !data)) {
+            // Pure static preview without PHP/Netlify: WhatsApp is the active enquiry channel
+            recentSubmissions.set(sig, Date.now());
+            if (!waOpened) {
+              // Redirect directly as fallback if browser blocked new-tab popup
+              window.location.href = waUrl;
+            }
+            showFormStatus(
+              form,
+              "success",
+              "<strong>Opening WhatsApp (+91 9930927832):</strong> Your complete enquiry details are pre-filled in WhatsApp. Please tap <em>Send</em> in WhatsApp to finish." +
+                waBtnHtml
+            );
+            form.reset();
+            populateDateMinimums();
           } else {
             if (data && data.fields) {
               Object.keys(data.fields).forEach(function (fieldKey) {
@@ -410,21 +458,34 @@
             }
             var errText =
               (data && data.error) ||
-              "Online form delivery is currently not active on this server. Please call our verified phone numbers directly for an instant relocation quote:";
+              "Could not verify online submission. Please open WhatsApp or call our team directly:";
             showFormStatus(
               form,
               "error",
-              "<strong>Unable to deliver online enquiry:</strong> " +
+              "<strong>Submission Issue:</strong> " +
                 errText +
-                '<div class="status-phone-actions"><a href="tel:+919930927832">Call +91 9930927832</a><a href="tel:+918850392009">Call +91 8850392009</a></div>'
+                '<div class="status-phone-actions"><a href="tel:+919930927832">Call +91 9930927832</a><a href="tel:+918850392009">Call +91 8850392009</a></div>' +
+                waBtnHtml
             );
           }
         } catch (networkErr) {
-          showFormStatus(
-            form,
-            "error",
-            '<strong>Connection issue:</strong> We could not transmit your enquiry right now. Please call <a href="tel:+919930927832">+91 9930927832</a> or <a href="tel:+918850392009">+91 8850392009</a> directly.'
-          );
+          if (waUrl) {
+            if (!waOpened) {
+              window.location.href = waUrl;
+            }
+            showFormStatus(
+              form,
+              "success",
+              "<strong>Opening WhatsApp (+91 9930927832):</strong> Your enquiry details are ready in WhatsApp. Please tap <em>Send</em> in WhatsApp." +
+                waBtnHtml
+            );
+          } else {
+            showFormStatus(
+              form,
+              "error",
+              '<strong>Connection issue:</strong> Please call <a href="tel:+919930927832">+91 9930927832</a> or <a href="tel:+918850392009">+91 8850392009</a> directly.'
+            );
+          }
         } finally {
           if (btn) {
             btn.disabled = false;

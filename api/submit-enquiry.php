@@ -46,12 +46,7 @@ $clean = static function ($val, int $maxLen = 240): string {
 
 $formType = $clean($payload['form_type'] ?? 'quote', 40);
 $fullName = $clean($payload['full_name'] ?? '', 120);
-$mobileRaw = preg_replace('/[^\d]/', '', (string)($payload['mobile'] ?? '')) ?? '';
-if (strlen($mobileRaw) === 12 && str_starts_with($mobileRaw, '91')) {
-    $mobileRaw = substr($mobileRaw, 2);
-} elseif (strlen($mobileRaw) === 11 && str_starts_with($mobileRaw, '0')) {
-    $mobileRaw = substr($mobileRaw, 1);
-}
+$mobileRaw = trim((string)($payload['mobile'] ?? ''));
 
 $email = $clean($payload['email'] ?? '', 160);
 $movingFrom = $clean($payload['moving_from'] ?? '', 160);
@@ -69,7 +64,7 @@ if (mb_strlen($fullName) < 2) {
     $errors['full_name'] = 'Please enter your full name.';
 }
 if (!preg_match('/^[6-9]\d{9}$/', $mobileRaw)) {
-    $errors['mobile'] = 'Please enter a valid 10-digit Indian mobile number.';
+    $errors['mobile'] = 'Mobile number must be exactly 10 digits starting with 6, 7, 8, or 9.';
 }
 if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $errors['email'] = 'Please enter a valid email address.';
