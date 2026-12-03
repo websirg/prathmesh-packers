@@ -334,6 +334,30 @@
     sweepVisible();
   }
 
+  function initWorkVideos() {
+    var videos = document.querySelectorAll("video.work-video");
+    if (!videos.length) return;
+    videos.forEach(function (vid) {
+      vid.muted = true;
+      vid.defaultMuted = true;
+      vid.volume = 0;
+      vid.addEventListener("volumechange", function () {
+        if (!vid.muted || vid.volume > 0) {
+          vid.muted = true;
+          vid.volume = 0;
+        }
+      });
+      vid.addEventListener("play", function () {
+        vid.muted = true;
+        videos.forEach(function (other) {
+          if (other !== vid && !other.paused) {
+            other.pause();
+          }
+        });
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     hydrateVerifiedConfigUI();
     initHeaderNavigation();
@@ -341,5 +365,6 @@
     initCollapsibleFooterOnMobile();
     initBackToTop();
     initRevealAnimations();
+    initWorkVideos();
   });
 })();

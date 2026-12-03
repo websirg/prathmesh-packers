@@ -148,13 +148,54 @@
 
         <div class="gallery-grid" data-gallery-grid data-initial-category="all"></div>
 
-        <div class="video-placeholder-banner">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
-          <div>
-            <strong style="display:block; color:var(--color-maroon); margin-bottom:2px;">Company Packing &amp; Loading Videos</strong>
-            <span style="font-size:14px; color:var(--color-text-muted);">
-              No video clips were included in the supplied media archive yet. Once verified company video files are added under <code>assets/videos/</code>, they render here muted by default with poster frames and responsive controls.
-            </span>
+        <div class="video-showcase-block" id="work-videos">
+          <div class="video-showcase-head" data-reveal>
+            <div>
+              <h3>Packing &amp; Loading <span>Work Videos</span></h3>
+              <p class="video-showcase-sub">Real field footage showing careful loading, stacking, and relocation handling.</p>
+            </div>
+            <span class="video-muted-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg><span>All videos muted by default</span></span>
+          </div>
+          <div class="video-grid">
+          <article class="video-card" data-reveal>
+            <div class="video-media-wrap">
+              <span class="video-badge-muted"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg><span>Muted</span></span>
+              <span class="video-badge-duration">0:23</span>
+              <video class="work-video" controls muted playsinline preload="metadata" poster="./assets/videos/furniture-truck-loading-poster.jpg" aria-label="Household Shifting &amp; Truck Loading">
+                <source src="./assets/videos/furniture-truck-loading.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="video-card-body">
+              <strong>Household Shifting &amp; Truck Loading</strong>
+              <span>Wrapped appliances, racks, and cartons transferred safely from residential lobby into the cargo carrier.</span>
+            </div>
+          </article>
+          <article class="video-card" data-reveal>
+            <div class="video-media-wrap">
+              <span class="video-badge-muted"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg><span>Muted</span></span>
+              <span class="video-badge-duration">0:29</span>
+              <video class="work-video" controls muted playsinline preload="metadata" poster="./assets/videos/carton-loading-operation-poster.jpg" aria-label="Systematic Carton Loading">
+                <source src="./assets/videos/carton-loading-operation.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="video-card-body">
+              <strong>Systematic Carton Loading</strong>
+              <span>Team-coordinated handover and balanced stacking of labeled household shifting boxes inside the truck.</span>
+            </div>
+          </article>
+          <article class="video-card" data-reveal>
+            <div class="video-media-wrap">
+              <span class="video-badge-muted"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg><span>Muted</span></span>
+              <span class="video-badge-duration">0:30</span>
+              <video class="work-video" controls muted playsinline preload="metadata" poster="./assets/videos/cargo-truck-stacking-poster.jpg" aria-label="Full-Load Arrangement &amp; Securing">
+                <source src="./assets/videos/cargo-truck-stacking.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="video-card-body">
+              <strong>Full-Load Arrangement &amp; Securing</strong>
+              <span>Tight space-optimized stacking of cushioned sacks and sealed cartons for safe transit.</span>
+            </div>
+          </article>
           </div>
         </div>
       </div>
