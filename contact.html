@@ -178,7 +178,8 @@
             <h2 class="quote-card-title">Send Us an Enquiry</h2>
             <p class="quote-card-sub">Fill in your contact details and service requirement below.</p>
           </div>
-          <form class="enquiry-form" id="contact-enquiry-form" data-form-type="contact" novalidate>
+          <form class="enquiry-form" id="contact-enquiry-form" name="contact-enquiry" method="POST" data-netlify="true" netlify-honeypot="website_url" data-form-type="contact" novalidate>
+            <input type="hidden" name="form-name" value="contact-enquiry">
             <div class="hp-field" aria-hidden="true">
               <label for="contact-hp">Website</label>
               <input type="text" id="contact-hp" name="website_url" tabindex="-1" autocomplete="off">

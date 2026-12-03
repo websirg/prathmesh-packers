@@ -205,10 +205,14 @@
       <div class="container" style="max-width:760px;">
                   <div class="quote-card">
             <div class="quote-card-head">
-              <h2 class="quote-card-title">Plan Your Move With Us</h2>
-              <p class="quote-card-sub">Request a transparent quote for local Navi Mumbai or All-India shifting.</p>
+              
+              <div>
+                <h2 class="quote-card-title">Plan Your Move With Us</h2>
+                <p class="quote-card-sub">Request a transparent quote for local Navi Mumbai or All-India shifting.</p>
+              </div>
             </div>
-            <form class="enquiry-form" id="about-quote-form" data-form-type="quote" novalidate>
+            <form class="enquiry-form" id="about-quote-form" name="about-quote-form" method="POST" data-netlify="true" netlify-honeypot="website_url" data-form-type="quote" novalidate>
+              <input type="hidden" name="form-name" value="about-quote-form">
               <div class="hp-field" aria-hidden="true">
                 <label for="about-quote-form-hp">Website</label>
                 <input type="text" id="about-quote-form-hp" name="website_url" tabindex="-1" autocomplete="off">
@@ -240,31 +244,30 @@
                 </div>
               </div>
 
-              <div class="form-grid-2">
-                <div class="form-field">
-                  <label for="about-quote-form-date">Preferred Moving Date *</label>
-                  <input class="form-control" id="about-quote-form-date" name="moving_date" type="date" required>
-                  <span class="field-error"></span>
-                </div>
-                <div class="form-field">
-                  <label for="about-quote-form-type">Type of Move *</label>
-                  <select class="form-control" id="about-quote-form-type" name="move_type" required>
-                    <option value="">Select move type</option>
-                    <option value="Home Shifting">Home Shifting</option>
-                    <option value="Office Relocation">Office Relocation</option>
-                    <option value="Car Transportation">Car Transportation</option>
-                    <option value="Bike Transportation">Bike Transportation</option>
-                    <option value="Packing & Moving">Packing &amp; Moving</option>
-                    <option value="Local & Domestic Moving">Local &amp; Domestic Moving</option>
-                  </select>
-                  <span class="field-error"></span>
-                </div>
+              <div class="form-field">
+                <label for="about-quote-form-date">Preferred Moving Date *</label>
+                <input class="form-control" id="about-quote-form-date" name="moving_date" type="date" required>
+                <span class="field-error"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="about-quote-form-type">Type of Move *</label>
+                <select class="form-control" id="about-quote-form-type" name="move_type" required>
+                  <option value="">Select move type</option>
+                  <option value="Home Shifting">Home Shifting</option>
+                  <option value="Office Relocation">Office Relocation</option>
+                  <option value="Car Transportation">Car Transportation</option>
+                  <option value="Bike Transportation">Bike Transportation</option>
+                  <option value="Packing & Moving">Packing &amp; Moving</option>
+                  <option value="Local & Domestic Moving">Local &amp; Domestic Moving</option>
+                </select>
+                <span class="field-error"></span>
               </div>
 
               <div class="form-consent">
                 <label class="consent-label">
                   <input type="checkbox" name="privacy_consent" value="1" required>
-                  <span>I agree to the <a href="./privacy.html">Privacy Policy</a> and authorize Prathmesh Cargo Packers &amp; Movers to contact me regarding this move enquiry.</span>
+                  <span>I agree to the <a href="./privacy.html">Privacy Policy</a> &amp; consent to receive a moving quote call.</span>
                 </label>
                 <span class="field-error"></span>
               </div>

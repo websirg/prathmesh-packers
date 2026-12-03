@@ -37,11 +37,19 @@
 
   function populateDateMinimums() {
     var today = getTodayISO();
-    document.querySelectorAll('input[type="date"][name="moving_date"]').forEach(function (inp) {
+    document.querySelectorAll('input[name="moving_date"]').forEach(function (inp) {
       inp.setAttribute("min", today);
-      if (!inp.value) {
-        // Leave blank so user actively picks a date, or placeholder styling works cleanly
-      }
+      inp.addEventListener("focus", function () {
+        if (inp.type !== "date") {
+          inp.type = "date";
+          inp.setAttribute("min", today);
+        }
+      });
+      inp.addEventListener("blur", function () {
+        if (!inp.value && inp.getAttribute("data-date-placeholder")) {
+          inp.type = "text";
+        }
+      });
     });
   }
 
@@ -361,6 +369,36 @@
             );
             form.reset();
             populateDateMinimums();
+          } else if (
+            form.hasAttribute("data-netlify") &&
+            (response.status === 404 || response.status === 405 || (response.ok && !data)) &&
+            (window.location.hostname.indexOf("netlify") !== -1 || response.headers.get("x-nf-request-id"))
+          ) {
+            // Static Netlify deployment fallback: actually transmit via Netlify Forms
+            var nfParams = new URLSearchParams();
+            nfParams.append("form-name", form.getAttribute("name") || "quote-enquiry");
+            Object.keys(payload).forEach(function (k) {
+              nfParams.append(k, String(payload[k]));
+            });
+            var nfRes = await fetch("/", {
+              method: "POST",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: nfParams.toString()
+            });
+            if (nfRes.ok) {
+              recentSubmissions.set(sig, Date.now());
+              showFormStatus(
+                form,
+                "success",
+                "<strong>Enquiry Received:</strong> Thank you! Your relocation enquiry has been transmitted. Our team will contact you shortly on +91 " +
+                  check.values.mobile +
+                  "."
+              );
+              form.reset();
+              populateDateMinimums();
+            } else {
+              throw new Error("Netlify submission failed");
+            }
           } else {
             if (data && data.fields) {
               Object.keys(data.fields).forEach(function (fieldKey) {

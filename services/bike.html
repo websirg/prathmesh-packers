@@ -160,10 +160,14 @@
         <div>
                     <div class="quote-card">
             <div class="quote-card-head">
-              <h2 class="quote-card-title">Enquire for Bike Transportation</h2>
-              <p class="quote-card-sub">Get a personalized moving quote based on your exact route and volume.</p>
+              
+              <div>
+                <h2 class="quote-card-title">Enquire for Bike Transportation</h2>
+                <p class="quote-card-sub">Get a personalized moving quote based on your exact route and volume.</p>
+              </div>
             </div>
-            <form class="enquiry-form" id="service-bike-form" data-form-type="quote" data-default-service="Bike Transportation" novalidate>
+            <form class="enquiry-form" id="service-bike-form" name="service-bike-form" method="POST" data-netlify="true" netlify-honeypot="website_url" data-form-type="quote" data-default-service="Bike Transportation" novalidate>
+              <input type="hidden" name="form-name" value="service-bike-form">
               <div class="hp-field" aria-hidden="true">
                 <label for="service-bike-form-hp">Website</label>
                 <input type="text" id="service-bike-form-hp" name="website_url" tabindex="-1" autocomplete="off">
@@ -195,31 +199,30 @@
                 </div>
               </div>
 
-              <div class="form-grid-2">
-                <div class="form-field">
-                  <label for="service-bike-form-date">Preferred Moving Date *</label>
-                  <input class="form-control" id="service-bike-form-date" name="moving_date" type="date" required>
-                  <span class="field-error"></span>
-                </div>
-                <div class="form-field">
-                  <label for="service-bike-form-type">Type of Move *</label>
-                  <select class="form-control" id="service-bike-form-type" name="move_type" required>
-                    <option value="">Select move type</option>
-                    <option value="Home Shifting">Home Shifting</option>
-                    <option value="Office Relocation">Office Relocation</option>
-                    <option value="Car Transportation">Car Transportation</option>
-                    <option value="Bike Transportation">Bike Transportation</option>
-                    <option value="Packing & Moving">Packing &amp; Moving</option>
-                    <option value="Local & Domestic Moving">Local &amp; Domestic Moving</option>
-                  </select>
-                  <span class="field-error"></span>
-                </div>
+              <div class="form-field">
+                <label for="service-bike-form-date">Preferred Moving Date *</label>
+                <input class="form-control" id="service-bike-form-date" name="moving_date" type="date" required>
+                <span class="field-error"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="service-bike-form-type">Type of Move *</label>
+                <select class="form-control" id="service-bike-form-type" name="move_type" required>
+                  <option value="">Select move type</option>
+                  <option value="Home Shifting">Home Shifting</option>
+                  <option value="Office Relocation">Office Relocation</option>
+                  <option value="Car Transportation">Car Transportation</option>
+                  <option value="Bike Transportation">Bike Transportation</option>
+                  <option value="Packing & Moving">Packing &amp; Moving</option>
+                  <option value="Local & Domestic Moving">Local &amp; Domestic Moving</option>
+                </select>
+                <span class="field-error"></span>
               </div>
 
               <div class="form-consent">
                 <label class="consent-label">
                   <input type="checkbox" name="privacy_consent" value="1" required>
-                  <span>I agree to the <a href="../privacy.html">Privacy Policy</a> and authorize Prathmesh Cargo Packers &amp; Movers to contact me regarding this move enquiry.</span>
+                  <span>I agree to the <a href="../privacy.html">Privacy Policy</a> &amp; consent to receive a moving quote call.</span>
                 </label>
                 <span class="field-error"></span>
               </div>
